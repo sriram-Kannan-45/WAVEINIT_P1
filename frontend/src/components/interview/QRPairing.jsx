@@ -13,7 +13,7 @@ export default function QRPairing({ qrPayload, onRefresh, expiresAt, tokenStatus
   const [refreshing, setRefreshing] = useState(false)
   const [refreshError, setRefreshError] = useState(null)
 
-  const isSecure = isSecureContextForMedia() && (typeof window !== 'undefined' && window.location.protocol === 'https:')
+  const isSecure = isSecureContextForMedia()
 
   useEffect(() => {
     const targetExpiry = expiresAt || qrPayload?.expiresAt

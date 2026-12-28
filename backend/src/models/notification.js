@@ -72,7 +72,7 @@ const Notification = sequelize.define('Notification', {
     defaultValue: 'NORMAL',
   },
   metadata: {
-    type: DataTypes.JSONB,
+    type: DataTypes.JSON,
     allowNull: true,
     defaultValue: {},
   },

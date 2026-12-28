@@ -69,7 +69,18 @@ router.post('/bulk-delete', roleMiddleware('ADMIN'), validateBulkDeleteIds, inte
 router.delete('/bulk-delete', roleMiddleware('ADMIN'), validateBulkDeleteIds, interviewController.bulkDeleteInterviews);
 
 // CRUD
-router.post('/create', roleMiddleware('ADMIN', 'TRAINER'), validateScheduleInterview, interviewController.createInterview);
+router.post(
+  '/create',
+  roleMiddleware('ADMIN', 'TRAINER'),
+  (req, res, next) => {
+    req.body.scheduled_at = req.body.scheduled_at || req.body.scheduledAt;
+    req.body.interviewer_id = req.body.interviewer_id || req.body.interviewerId;
+    req.body.candidate_id = req.body.candidate_id || req.body.candidateId;
+    next();
+  },
+  validateScheduleInterview,
+  interviewController.createInterview
+);
 router.get('/', interviewController.listInterviews);
 router.get('/:id', interviewController.getInterview);
 router.get('/:id/report', async (req,res) => {

@@ -1428,10 +1428,22 @@ class InterviewController {
 
       const interview = await Interview.findByPk(interviewId);
       if (!interview) return res.status(404).json({ error: 'Interview not found' });
+      
+const isAdmin = req.user.role === 'ADMIN';
 
-      if (req.user.role !== 'ADMIN') {
-        return res.status(403).json({ error: 'Only admins can delete interviews' });
-      }
+const isAssignedTrainer =
+  req.user.role === 'TRAINER' &&
+  String(interview.interviewer_id) === String(req.user.id);
+
+const isCreatingTrainer =
+  req.user.role === 'TRAINER' &&
+  String(interview.created_by) === String(req.user.id);
+
+if (!isAdmin && !isAssignedTrainer && !isCreatingTrainer) {
+  return res.status(403).json({
+    error: 'You can only cancel interviews assigned to you or created by you'
+  });
+}
       if (['COMPLETED', 'EVALUATED', 'IN_PROGRESS'].includes(interview.status)) {
         return res.status(400).json({ error: 'Cannot delete an interview that is completed, evaluated or in progress' });
       }

@@ -681,9 +681,10 @@ const validateScheduleInterview = [
     .notEmpty().withMessage('Interview title is required')
     .isLength({ min: 2, max: 255 }).withMessage('Title must be 2-255 characters')
     .customSanitizer(sanitizeString),
-  body('mode')
-    .optional()
-    .isIn(['ONE_ON_ONE', 'GROUP_DISCUSSION']).withMessage('Mode must be ONE_ON_ONE or GROUP_DISCUSSION'),
+ body('mode')
+  .optional()
+  .isIn(['INTERVIEW', 'ONE_ON_ONE', 'GROUP_DISCUSSION'])
+  .withMessage('Mode must be INTERVIEW, ONE_ON_ONE or GROUP_DISCUSSION'),
   body('scheduled_at')
     .notEmpty().withMessage('Scheduled date/time is required')
     .isISO8601().withMessage('scheduled_at must be a valid ISO date string'),
