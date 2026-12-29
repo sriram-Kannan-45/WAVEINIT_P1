@@ -5,17 +5,17 @@ export { getAuthHeaders };
 /**
  * Centralized API configuration.
  *
- * ALL frontend code MUST use these constants — never hardcode
+ * ALL frontend code MUST use these constants â€” never hardcode
  * 'http://localhost:3001' anywhere else. This allows the backend
  * URL to be changed via the VITE_API_URL environment variable.
  *
  * Architecture:
- *   Frontend (5173) → Node Backend (3001) → Python AI Service (8000)
+ *   Frontend (5173) â†’ Node Backend (3001) â†’ Python AI Service (8000)
  *
  * The frontend NEVER calls the Python AI service directly.
  */
 
-/** Base origin of the Node backend — no trailing slash, no /api */
+/** Base origin of the Node backend â€” no trailing slash, no /api */
 const getBackendOrigin = () => {
   const envUrl = import.meta.env.VITE_API_URL;
   if (envUrl) {
@@ -23,7 +23,7 @@ const getBackendOrigin = () => {
   }
   if (typeof window !== 'undefined' && window.location && window.location.origin) {
     if (String(window.location.hostname || '').includes('waveinitlms.online')) {
-      return 'https://waveinit-p1-2.onrender.com';
+      return 'https://waveinit-backend.onrender.com';
     }
     return window.location.origin;
   }
@@ -152,7 +152,7 @@ export const API = {
   },
 
   /**
-   * Course-centric endpoints (Steps 2–4 of the course restructure).
+   * Course-centric endpoints (Steps 2â€“4 of the course restructure).
    * Admin owns programs+courses. Trainer manages lessons/materials/quizzes
    * for assigned courses. Participant browses enrolled courses.
    */

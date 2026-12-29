@@ -1,5 +1,5 @@
 const API_ORIGINS = [
-  'https://waveinit-p1-2.onrender.com',
+  'https://waveinit-backend.onrender.com',
   'https://waveinint-ahhsevgvcqaeesh2.centralindia-01.azurewebsites.net',
   'https://waveinint.azurewebsites.net',
   'https://waveinit-init-a9bfbeh3fgh0f0ca.centralindia-01.azurewebsites.net',
